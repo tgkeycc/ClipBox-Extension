@@ -7,7 +7,7 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![ClipBox 服务端](https://img.shields.io/badge/ClipBox_Server-tgkeycc%2FClipBox-141413.svg)](https://github.com/tgkeycc/ClipBox)
 
-**自托管私人灵感收藏夹 [ClipBox](https://github.com/tgkeycc/ClipBox) 的官方浏览器伴侣（Chrome / Edge / Brave / Firefox）**
+**自托管私人灵感收藏夹 [ClipBox](https://github.com/tgkeycc/ClipBox) 的官方浏览器伴侣（Chrome / Edge / Brave）**
 
 基于 Manifest V3 与零构建原生 ES Modules，一键收藏网页、选中文字、图片与当前屏截图。
 
@@ -32,9 +32,8 @@
 
 > **前置条件**：请确保你的 [ClipBox](https://github.com/tgkeycc/ClipBox) 服务端已同步到支持浏览器插件跨域与封面元数据的最新版本。
 
-### 1. 本地加载插件
+### 1. 本地加载插件（Chrome / Edge / Brave）
 
-#### Chrome / Edge / Brave
 1. 下载或克隆本仓库到本地文件夹。
 2. 在浏览器地址栏打开：
    - Chrome / Brave：`chrome://extensions/`
@@ -42,11 +41,6 @@
 3. 打开右上角的 **「开发者模式」** 开关。
 4. 点击左上角 **「加载已解压的扩展程序」**，选择本项目根目录（包含 `manifest.json` 的文件夹）。
 5. 点击浏览器右上角拼图图标，把 **ClipBox** 松鼠图标固定（Pin）到工具栏。
-
-#### Firefox（火狐 128+）
-1. 在项目根目录运行 `./scripts/build-zips.sh`，会在 `dist/` 目录自动生成 Firefox 专用包 `clipbox-extension-v1.0.0-firefox.zip`（已内置 `manifest.firefox.json`）。
-2. 在 Firefox 地址栏打开 `about:debugging#/runtime/this-firefox` → 点击 **「临时载入附加组件…」**，选择刚生成的 `*-firefox.zip` 即可试用。
-   > 注：正式版 Firefox 重启后会移除临时载入的未签名扩展；如需长期使用，可将 `*-firefox.zip` 上传至 [Firefox 附加组件开发者中心 (AMO)](https://addons.mozilla.org/developers/) 免费自动签名（选「自行分发 / Unlisted」即可仅供个人安装）。
 
 ### 2. 连接你的 ClipBox
 
@@ -56,15 +50,16 @@
 
 ---
 
-## 📦 一键打包（Chrome & Firefox）
+## 📦 打包发布（可选）
 
-在项目根目录执行打包脚本，可同时生成 Chrome/Edge 与 Firefox 双平台发布包：
+如需打包 ZIP 上传至 Chrome Web Store 或分享给朋友离线安装：
 
 ```bash
-./scripts/build-zips.sh
+zip -r clipbox-extension-v1.0.0.zip \
+  manifest.json icons background content shared popup options LICENSE README.md
 ```
 
-生成的压缩包位于 `dist/` 目录，分别可直接上传至 Chrome Web Store 或 Firefox AMO。仓库内附带了完整的 [`CHROMEWEBSTORE.md`](./CHROMEWEBSTORE.md)，已整理好商店文案、各项权限审核理由（Permissions Justification）与隐私声明清单。
+仓库内附带了完整的 [`CHROMEWEBSTORE.md`](./CHROMEWEBSTORE.md)，已整理好商店文案、各项权限审核理由（Permissions Justification）与隐私声明清单，可直接复制填写。
 
 ---
 
