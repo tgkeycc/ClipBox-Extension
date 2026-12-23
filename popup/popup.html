@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ClipBox — 灵感收藏夹助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 200 200" width="28" height="28" aria-hidden="true">
+          <rect x="2" y="2" width="196" height="196" rx="46" class="logo-bg" stroke-width="3" />
+          <g transform="translate(100 102) scale(1.26) translate(-99.5 -95)">
+            <path class="logo-ink" d="M111 144 C145 143, 168 117, 167 83 C166 54, 146 39, 123 44 C109 47, 102 58, 106 69 C109 61, 117 58, 124 62 C132 66, 130 79, 126 91 C123 101, 124 124, 111 144 Z" />
+            <path class="logo-ink" d="M47 75 C46 69, 53 63, 62 59 C68 56, 74 55, 79 56 L88 41 C92 46, 93 54, 90 61 C106 70, 117 89, 117 112 C117 129, 111 142, 103 149 H69 C67 149, 66 146, 69 143 C74 139, 79 137, 82 134 C71 129, 64 119, 64 106 L51 112 C47 114, 45 110, 48 106 L61 94 C54 89, 48 82, 47 75 Z" />
+            <path class="logo-ink" d="M32 101 C33 93, 41 90, 48 94 C52 97, 52 104, 47 111 C43 116, 37 116, 34 112 C32 108, 32 104, 32 101 Z" />
+            <path class="logo-cut" d="M32 100 C37 96, 45 97, 50 102 C44 100, 37 100, 32 103 Z" />
+            <path class="logo-cut" d="M78 137 C82 121, 93 111, 106 110 C95 115, 86 124, 83 139 Z" />
+            <circle class="logo-cut" cx="64" cy="70" r="3.2" />
+            <circle class="logo-ink" cx="62.8" cy="70.7" r="2.1" />
+          </g>
+        </svg>
+        <span class="brand-title">ClipBox</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" id="openHomeBtn" class="ghost-btn" hidden>打开收藏夹</button>
+        <button type="button" id="toggleSetupBtn" class="icon-btn" aria-label="连接设置" aria-expanded="false" aria-controls="setupSection" title="连接设置">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section id="setupSection" aria-labelledby="setupHeading" hidden>
+      <div class="section-intro">
+        <h1 id="setupHeading" class="section-title">连接你的 ClipBox</h1>
+        <p class="section-desc">在 ClipBox 网页后台「系统设置」中复制以下两项即可使用。</p>
+      </div>
+
+      <form id="setupForm" action="#" method="post" aria-labelledby="setupHeading" novalidate>
+        <div class="field">
+          <label for="apiUrlInput">接收地址 API_URL <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="url"
+            id="apiUrlInput"
+            name="apiUrl"
+            placeholder="https://你的域名/api/collect"
+            autocomplete="url"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="apiUrlHint"
+            required
+          >
+          <span id="apiUrlHint" class="field-hint">支持粘贴根域名，会自动补全 /api/collect</span>
+        </div>
+
+        <div class="field">
+          <label for="apiTokenInput">上传令牌 API_TOKEN <span class="req" aria-hidden="true">*</span></label>
+          <div class="token-row">
+            <input
+              type="password"
+              id="apiTokenInput"
+              name="apiToken"
+              placeholder="粘贴系统设置中的 API_TOKEN"
+              autocomplete="current-password"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              minlength="16"
+              enterkeyhint="done"
+              aria-describedby="tokenRevealWarn"
+              required
+            >
+            <button
+              type="button"
+              id="toggleTokenBtn"
+              class="secondary-btn compact-btn"
+              aria-pressed="false"
+              aria-describedby="tokenRevealWarn"
+            >显示</button>
+          </div>
+          <span id="tokenRevealWarn" class="visually-hidden">注意：点击后将在屏幕上明文显示令牌。</span>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" id="saveConfigBtn" class="primary-btn">测试并保存</button>
+          <button type="button" id="cancelSetupBtn" class="secondary-btn" hidden>返回</button>
+        </div>
+
+        <div class="sub-link-row">
+          <button type="button" id="openFullOptionsBtn" class="link-btn">打开完整设置与快捷键说明</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="collectSection" aria-labelledby="collectHeading" hidden>
+      <h1 id="collectHeading" class="visually-hidden">保存当前页面到 ClipBox</h1>
+
+      <div class="page-meta-bar">
+        <span id="platformBadge" class="platform-pill">普通网页</span>
+        <span id="urlPreview" class="url-preview" title=""></span>
+      </div>
+
+      <div id="coverCard" class="cover-card" hidden>
+        <img id="coverImg" class="cover-thumb" alt="页面封面预览">
+        <div class="cover-meta">
+          <span class="cover-label">已提取页面封面图</span>
+          <span class="cover-sub">保存后将同步展示在收藏卡片上</span>
+        </div>
+        <button type="button" id="removeCoverBtn" class="icon-btn subtle-close" aria-label="不保存封面图" title="移除封面图">×</button>
+      </div>
+
+      <form id="collectForm" action="#" method="post" aria-labelledby="collectHeading" novalidate>
+        <div class="field">
+          <label for="titleInput">标题</label>
+          <input
+            type="text"
+            id="titleInput"
+            name="title"
+            maxlength="200"
+            placeholder="页面标题（留空则自动识别）"
+            enterkeyhint="next"
+          >
+        </div>
+
+        <div class="field">
+          <label for="tagsInput">标签（选填）</label>
+          <input
+            type="text"
+            id="tagsInput"
+            name="tags"
+            maxlength="120"
+            placeholder="用逗号或空格分隔，留空由 AI 自动归类"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+          >
+        </div>
+
+        <div class="field">
+          <label for="noteInput">备注 / 选中摘录（选填）</label>
+          <textarea
+            id="noteInput"
+            name="note"
+            rows="2"
+            maxlength="2000"
+            placeholder="记录你的想法；若在网页上选中了文字会自动填入"
+          ></textarea>
+        </div>
+
+        <div class="action-stack">
+          <button type="submit" id="savePageBtn" class="primary-btn">
+            <span>保存到 ClipBox</span>
+          </button>
+          <button type="button" id="captureScreenBtn" class="secondary-btn full-btn">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>截屏保存当前页（AI 识图）</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <div id="statusBox" class="status-box" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

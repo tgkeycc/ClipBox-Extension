@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>ClipBox 浏览器插件设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="hero-brand">
+        <svg class="hero-logo" viewBox="0 0 200 200" width="44" height="44" aria-hidden="true">
+          <rect x="2" y="2" width="196" height="196" rx="46" class="logo-bg" stroke-width="3" />
+          <g transform="translate(100 102) scale(1.26) translate(-99.5 -95)">
+            <path class="logo-ink" d="M111 144 C145 143, 168 117, 167 83 C166 54, 146 39, 123 44 C109 47, 102 58, 106 69 C109 61, 117 58, 124 62 C132 66, 130 79, 126 91 C123 101, 124 124, 111 144 Z" />
+            <path class="logo-ink" d="M47 75 C46 69, 53 63, 62 59 C68 56, 74 55, 79 56 L88 41 C92 46, 93 54, 90 61 C106 70, 117 89, 117 112 C117 129, 111 142, 103 149 H69 C67 149, 66 146, 69 143 C74 139, 79 137, 82 134 C71 129, 64 119, 64 106 L51 112 C47 114, 45 110, 48 106 L61 94 C54 89, 48 82, 47 75 Z" />
+            <path class="logo-ink" d="M32 101 C33 93, 41 90, 48 94 C52 97, 52 104, 47 111 C43 116, 37 116, 34 112 C32 108, 32 104, 32 101 Z" />
+            <path class="logo-cut" d="M32 100 C37 96, 45 97, 50 102 C44 100, 37 100, 32 103 Z" />
+            <path class="logo-cut" d="M78 137 C82 121, 93 111, 106 110 C95 115, 86 124, 83 139 Z" />
+            <circle class="logo-cut" cx="64" cy="70" r="3.2" />
+            <circle class="logo-ink" cx="62.8" cy="70.7" r="2.1" />
+          </g>
+        </svg>
+        <div>
+          <h1 class="hero-title">ClipBox 浏览器助手</h1>
+          <p class="hero-subtitle">连接你自托管在 Cloudflare 上的私人灵感收藏夹</p>
+        </div>
+      </div>
+      <button type="button" id="openClipBoxBtn" class="secondary-btn" hidden>打开我的 ClipBox</button>
+    </header>
+
+    <section class="card" aria-labelledby="configTitle">
+      <h2 id="configTitle" class="card-title">服务连接配置</h2>
+      <p class="card-desc">打开你的 ClipBox 网页端 → 点击左下角「系统设置」，即可一键复制 <code>API_URL</code> 与 <code>API_TOKEN</code>。</p>
+
+      <form id="optionsForm" action="#" method="post" aria-labelledby="configTitle" novalidate>
+        <div class="field">
+          <label for="apiUrl">接收地址 API_URL <span class="req" aria-hidden="true">*</span></label>
+          <input
+            type="url"
+            id="apiUrl"
+            name="apiUrl"
+            placeholder="https://你的域名/api/collect"
+            autocomplete="url"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="urlHelp"
+            required
+          >
+          <span id="urlHelp" class="hint">填写完整采集地址（如 <code>https://clip.example.com/api/collect</code>）或网站根地址均可。</span>
+        </div>
+
+        <div class="field">
+          <label for="apiToken">上传令牌 API_TOKEN <span class="req" aria-hidden="true">*</span></label>
+          <div class="input-action-row">
+            <input
+              type="password"
+              id="apiToken"
+              name="apiToken"
+              placeholder="粘贴至少 16 位的 API_TOKEN"
+              autocomplete="current-password"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              minlength="16"
+              enterkeyhint="done"
+              aria-describedby="tokenHelp tokenWarn"
+              required
+            >
+            <button
+              type="button"
+              id="toggleToken"
+              class="secondary-btn"
+              aria-pressed="false"
+              aria-describedby="tokenWarn"
+            >显示</button>
+          </div>
+          <span id="tokenHelp" class="hint">令牌仅保存在当前浏览器本地存储中，只拥有写入收藏权限，无法删除或读取后台密码。</span>
+          <span id="tokenWarn" class="visually-hidden">注意：点击后将在屏幕上明文显示令牌。</span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="saveBtn" class="primary-btn">测试并保存配置</button>
+          <button type="button" id="testOnlyBtn" class="secondary-btn">仅测试连接</button>
+        </div>
+
+        <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="usageTitle">
+      <h2 id="usageTitle" class="card-title">三种顺手收藏方式</h2>
+      <div class="usage-grid">
+        <div class="usage-item">
+          <h3>1. 工具栏弹窗与截屏</h3>
+          <p>点击右上角松鼠图标（默认快捷键 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd>），自动提取当前页面标题、封面与正文（支持 B 站、小红书、公众号、知乎、X、Linux.do 等），也可一键<strong>截屏保存当前页</strong>交给 AI 识图归档。</p>
+        </div>
+        <div class="usage-item">
+          <h3>2. 快捷键静默秒存</h3>
+          <p>浏览任意网页时按默认快捷键 <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>，无需打开弹窗即可静默保存并在右上角弹出轻提示。</p>
+        </div>
+        <div class="usage-item">
+          <h3>3. 网页右键菜单</h3>
+          <p>在网页空白处、选中一段文字、任意链接或图片上点击鼠标右键，直接选择「保存到 ClipBox」。</p>
+        </div>
+      </div>
+
+      <div class="shortcut-notice" role="note">
+        <div class="shortcut-notice-body">
+          <div class="shortcut-status-row" id="shortcutStatusRow" hidden>
+            <span>当前快捷键：</span>
+            <span class="shortcut-pair">
+              <span>呼出弹窗</span>
+              <span id="popupShortcutVal" class="shortcut-keys"><kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>A</kbd></span>
+            </span>
+            <span class="shortcut-pair">
+              <span>静默秒存</span>
+              <span id="quickSaveShortcutVal" class="shortcut-keys"><kbd>⌥</kbd>+<kbd>⇧</kbd>+<kbd>S</kbd></span>
+            </span>
+          </div>
+          <p class="shortcut-notice-text">
+            <strong>快捷键提示：</strong>若默认快捷键已被其他扩展或系统软件占用导致无响应，请点击右侧按钮前往浏览器快捷键设置页（<code>chrome://extensions/shortcuts</code>）自行调整。
+          </p>
+        </div>
+        <button type="button" id="openShortcutsBtn" class="secondary-btn shortcut-btn">前往设置快捷键</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
