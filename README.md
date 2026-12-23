@@ -7,7 +7,7 @@
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
 [![ClipBox 服务端](https://img.shields.io/badge/ClipBox_Server-tgkeycc%2FClipBox-141413.svg)](https://github.com/tgkeycc/ClipBox)
 
-**自托管私人灵感收藏夹 [ClipBox](https://github.com/tgkeycc/ClipBox) 的官方浏览器伴侣（Chrome / Edge / Arc / Brave）**
+**自托管私人灵感收藏夹 [ClipBox](https://github.com/tgkeycc/ClipBox) 的官方浏览器伴侣（Chrome / Edge / Brave）**
 
 基于 Manifest V3 与零构建原生 ES Modules，一键收藏网页、选中文字、图片与当前屏截图。
 
@@ -32,11 +32,11 @@
 
 > **前置条件**：请确保你的 [ClipBox](https://github.com/tgkeycc/ClipBox) 服务端已同步到支持浏览器插件跨域与封面元数据的最新版本。
 
-### 1. 本地加载插件（Chrome / Edge / Arc）
+### 1. 本地加载插件（Chrome / Edge）
 
 1. 下载或克隆本仓库到本地文件夹。
 2. 在浏览器地址栏打开：
-   - Chrome / Arc / Brave：`chrome://extensions/`
+   - Chrome / Brave：`chrome://extensions/`
    - Edge：`edge://extensions/`
 3. 打开右上角的 **「开发者模式」** 开关。
 4. 点击左上角 **「加载已解压的扩展程序」**，选择本项目根目录（包含 `manifest.json` 的文件夹）。
