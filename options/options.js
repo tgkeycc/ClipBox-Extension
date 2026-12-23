@@ -68,6 +68,13 @@ els.openClipBoxBtn.addEventListener("click", async () => {
 });
 
 els.openShortcutsBtn.addEventListener("click", async () => {
+  if (/firefox/i.test(navigator.userAgent)) {
+    showStatus(
+      "Firefox 浏览器请手动打开 about:addons → 点击右上角齿轮 → 选择「管理扩展快捷键」进行修改。",
+      "info"
+    );
+    return;
+  }
   await chrome.tabs.create({ url: "chrome://extensions/shortcuts" });
 });
 

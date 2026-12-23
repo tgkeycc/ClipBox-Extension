@@ -1,0 +1,63 @@
+{
+  "manifest_version": 3,
+  "name": "ClipBox — 灵感收藏夹助手",
+  "short_name": "ClipBox",
+  "version": "1.0.0",
+  "description": "一键将当前网页、选中文字、图片或当前屏截图保存到自托管的 ClipBox 收藏夹，自动提取标题、封面图与正文供 AI 生成摘要。",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "保存到 ClipBox (Alt+Shift+A)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": {
+    "scripts": [
+      "background/service-worker.js"
+    ],
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "scripting",
+    "storage",
+    "contextMenus",
+    "alarms"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+A",
+        "mac": "Alt+Shift+A"
+      },
+      "description": "打开 ClipBox 收藏弹窗"
+    },
+    "quick-save-page": {
+      "suggested_key": {
+        "default": "Alt+Shift+S",
+        "mac": "Alt+Shift+S"
+      },
+      "description": "静默一键保存当前网页到 ClipBox"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "clipbox-extension@tgkeycc.github.io",
+      "strict_min_version": "128.0"
+    }
+  }
+}
