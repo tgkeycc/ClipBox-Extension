@@ -430,3 +430,24 @@ button {
   font-size: 12.5px;
   align-self: center;
 }
+
+.page-footer {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 6px;
+}
+
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--fg-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.repo-link:hover {
+  color: var(--fg);
+}
