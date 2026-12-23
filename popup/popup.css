@@ -488,3 +488,26 @@ button {
   background: var(--danger-bg);
   color: var(--danger);
 }
+
+.popup-footer {
+  margin-block-start: 11px;
+  padding-block-start: 9px;
+  border-block-start: 1px solid var(--border-subtle);
+  display: flex;
+  justify-content: center;
+}
+
+.popup-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 140ms ease;
+}
+
+.popup-repo-link:hover {
+  color: var(--fg);
+}
